@@ -1,0 +1,21 @@
+class Employee:
+	_employee_count = 0
+
+	def __init__(self, name):
+		Employee._employee_count += 1
+		self.id = Employee._employee_count
+		self.name = name
+
+	def show_info(self):
+		print(f"Employee ID: {self.id}, Name: {self.name}")
+
+	@classmethod
+	def total_employees(cls):
+		print(f"Total employees: {cls._employee_count}")
+
+if __name__ == "__main__":
+	e1 = Employee("Alice")
+	e2 = Employee("Bob")
+	e1.show_info()
+	e2.show_info()
+	Employee.total_employees()
